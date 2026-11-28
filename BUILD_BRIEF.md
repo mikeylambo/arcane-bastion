@@ -47,7 +47,7 @@ src/
 | Spells | `data/spells.ts` |
 | Ward types | `data/wards.ts` |
 | Enemies | `data/enemies.ts` |
-| Wardens | `data/bosses.ts` |
+| Bosses | `data/bosses.ts` |
 | Acts | `data/acts.ts` |
 | Resources | `data/resources.ts` |
 | Boons + ported modifiers | `data/boons.ts`, `data/modifiers.ts` |
@@ -97,4 +97,4 @@ Only for a player-facing spec contradiction or a performance target you cannot m
 
 ## 9. Final Report
 
-Deployed URL and commit; `check` results; screenshots of every scene, Warden and Fracture; perf numbers; Definition of Done status line by line; each Definition of Great test with evidence (or a playtest plan where it needs a human); links to DECISIONS and TUNING_LOG; and an honest list of shortfalls.
+Deployed URL and commit; `check` results; screenshots of every scene, boss and Fracture; perf numbers; Definition of Done status line by line; each Definition of Great test with evidence (or a playtest plan where it needs a human); links to DECISIONS and TUNING_LOG; and an honest list of shortfalls.

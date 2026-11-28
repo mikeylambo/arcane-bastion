@@ -263,7 +263,7 @@ Preserve pillars → fantasy → readability → responsiveness. Choose the simp
 | **Insight** | 0–∞ (run) | Kills | Boon drafts (cost 100, ×1.6 each) | Run end | — | When to draft |
 | **Overflow** | 0–100 | +1 per hop | Overflow | — | — | When to unleash |
 | **Integrity** | 0–100 | +2/s safe, refill at Fracture | — | Contact | — | Risk tolerance |
-| **Lore Pages** | meta | Act clears, Wardens | Research | — | — | Long-term build |
+| **Lore Pages** | meta | Act clears, bosses | Research | — | — | Long-term build |
 
 ## Spells (auto-cast from Tiff; equip 2 at start, up to 4 via boons)
 
