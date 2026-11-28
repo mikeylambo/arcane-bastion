@@ -16,3 +16,5 @@
 | 12 | 2026-11-28 | Tiff speaks once her 3D art is approved | Michael |
 | 13 | 2026-11-28 | Target Steam Deck (no dev unit yet; verify before release) | Michael |
 | 14 | 2026-11-28 | Old look sheets = Tiff source of truth + enemy style reference | Keeps Tiff on-model in 3D |
+| 15 | 2026-11-28 | Enemies and bosses come from the Arcane Overflow bestiary and boss ladder (Sentry Prime → Compounder → Arcane Examiner → Geometry Warden → Fracture Serpent) | Michael: keep the AO designs for enemy context |
+| 16 | 2026-11-28 | Michael writes all of Tiff's lines | Michael |

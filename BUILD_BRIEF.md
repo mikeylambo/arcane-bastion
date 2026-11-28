@@ -64,14 +64,14 @@ src/
    **Proof:** scripted test places a Fork ward and spawns mites at known lat/lon; the assertions show the beam passes through the ward and kills both targets. Screenshots in and out of Stasis.
 3. **First 60 Seconds** exactly as scripted in the GDD (§9), including the ghost-ward prompt.
    **Proof:** the bot follows the prompts and lands the first redirect by t ≤ 35 s; capture a screenshot at each beat.
-4. **Core loop end to end:** waves → Insight → boon draft → Seal Warden → Fracture → Act 2 → … → Archivist → Results → Research → Retry. All 5 containers and spawn geometries. Integrity, win and loss.
+4. **Core loop end to end:** waves → Insight → boon draft → Sentry Prime → Fracture → Act 2 → … → Fracture Serpent → Results → Research → Retry. All 5 containers and spawn geometries. Integrity, win and loss.
    **Proof:** the bot plays a seeded run to a win (god-assisted) and to a natural loss; the run terminates; scores reconcile.
 5. **Depth systems:** all 6 spells, 5 wards (Fold antipodal, Amplifier, Delay), Knowledge load cap, the once-per-ward-per-cast rule, Overflow, the 12 boons, ported modifiers, Research and Lore Pages.
    **Proof:** a unit test for each ward rule; a no-infinite-loop invariant; load never exceeds the cap.
-6. **Content:** 6 enemy families, 5 Wardens + the Archivist (mirror attack copies the player's network), HP scaling, Codex entries.
+6. **Content:** 8 enemy families, the 5 bosses from the AO ladder, ported from their implementation packets, HP scaling, Codex entries.
    **Proof:** `__dev` spawns each family and boss; screenshots; TTK within ±20% of target in a bot run with a reference network.
 7. **Presentation pass:** procedural enemy shaders, containers, FX recipes, bloom/tonemapping, the Fracture cinematic (crack → shatter → 10× zoom-out → reveal), diegetic Integrity ring, telegraph projection on the bubble skin plus edge chevrons, UI in the ported tokens, adaptive music, quantized hit notes, Stasis audio. Integrate Tiff via the manifest (Meshy GLB if present, else the procedural stand-in styled to the palette).
-   **Proof:** screenshots of every scene, every Warden, every Fracture frame (crack/shatter/mid-zoom/reveal); HUD area measured ≤ 12%.
+   **Proof:** screenshots of every scene, every boss, every Fracture frame (crack/shatter/mid-zoom/reveal); HUD area measured ≤ 12%.
 8. **Polish to shelf quality:** accessibility options, remapping, settings, pause and edge cases, save migration, Electron build, perf.
    **Proof:** §5 passes completely.
 
@@ -89,7 +89,7 @@ Follow GDD §13. Enemies, containers, wards and UI are **procedural final**. Tif
 
 ## 7. Audio
 
-Full engine to spec. Synthesized placeholders sit behind the manifest for anything not ported. Generate `AUDIO_DELIVERY.md`: 5 act themes (stems: pad/pulse/arp/drums), the Stasis choir pad, the Fracture swell, Warden layers, the crackle set, ward chimes (5 pitches), and Tiff voice slots (run start, Fracture ×4, boss intros, Overflow, win/loss, Stasis) defined in `data/voice.ts` with empty text; **Michael writes every line** — never invent dialogue. Subtitles show nothing until the lines are filled. Boss names come from `data/bosses.ts` display names only, so renaming them needs no code change.
+Full engine to spec. Synthesized placeholders sit behind the manifest for anything not ported. Generate `AUDIO_DELIVERY.md`: 5 act themes (stems: pad/pulse/arp/drums), the Stasis choir pad, the Fracture swell, boss layers, the crackle set, ward chimes (5 pitches), and Tiff voice slots (run start, Fracture ×4, boss intros, Overflow, win/loss, Stasis) defined in `data/voice.ts` with empty text; **Michael writes every line** — never invent dialogue. Subtitles show nothing until the lines are filled. Boss names come from `data/bosses.ts` display names only, so renaming them needs no code change.
 
 ## 8. When to Stop and Ask
 

@@ -54,15 +54,15 @@ Weighting: Survivors 20%, Tower Defense 25%, Arcane Overflow 25%, original 30%.
 
 **Moment (5–30s):** threats telegraph on the bubble skin → spells auto-fire from Tiff → route through wards → kills drop Insight motes (auto-collected) → a threat breaks the pattern → **Stasis** → re-place/rotate wards → release → network fires.
 
-**Act loop (~4 min):** waves escalate → mid-act boon draft (pick 1 of 3) → Act Warden → **Fracture** (bubble cracks, camera zooms out 10×, new container revealed) → next act's geometry unlocks.
+**Act loop (~4 min):** waves escalate → mid-act boon draft (pick 1 of 3) → act boss → **Fracture** (bubble cracks, camera zooms out 10×, new container revealed) → next act's geometry unlocks.
 
-**Run loop (20 min):** 5 acts: Ring → Bands → Sphere → Lattice → Archive. Win = survive Act 5's Archivist. Loss = bubble integrity hits 0. Results → Research (permanent).
+**Run loop (20 min):** 5 acts: Ring → Bands → Sphere → Lattice → Archive. Win = defeat Act 5's Fracture Serpent. Loss = bubble integrity hits 0. Results → Research (permanent).
 
 **Session loop:** Research unlocks new spells, ward types and starting Knowledge; each run reveals more of the Archive's fiction.
 
 ## 5. Rules
 
-- **Win:** defeat the Act 5 boss (the Archivist).
+- **Win:** defeat the Act 5 boss (the Fracture Serpent).
 - **Loss:** Bubble Integrity 0 → shatter → results.
 - **Integrity:** 100 at run start; threats that reach the bubble deal contact damage, then dissolve. Regen: +2/s while no threat is within 3 u. A full refill happens at each Fracture.
 - **Scoring:** Insight earned (run currency → boons), Lore Pages (meta → Research), score = Σ kill value × act multiplier (1, 1.5, 2.5, 4, 6) + 5,000 per act cleared + Integrity% × 50 at win.
@@ -151,9 +151,9 @@ UI style: thin gold (#ffd166) linework on translucent violet glass, Cinzel-style
 
 | Cue | Trigger | Layers |
 |---|---|---|
-| Act theme | Act start | Pad + pulse; +arp at wave 3; +drums at Warden |
+| Act theme | Act start | Pad + pulse; +arp at wave 3; +drums at the boss |
 | Stasis | Hold | Choir pad, low-pass 800 Hz |
-| Warden | Boss spawn | Full band |
+| Boss | Boss spawn | Full band |
 | Fracture | Act end | Brass/choir swell, silence, new key |
 
 Mix: SFX −6 dB under music in Stasis; danger telegraphs always duck music 3 dB.
@@ -169,7 +169,7 @@ Mix: SFX −6 dB under music in Stasis; danger telegraphs always duck music 3 dB
 | Number formatter (exponential) | Port as-is | arcane-overflow | |
 | Damage formulas / per-spell multipliers | Port, untangle globals | arcane-overflow `hitEnemy` | Into a pure `damage.ts` |
 | Overflow charge logic | Port as-is | arcane-overflow | |
-| Boss concepts | Redesign | Warden seals, Null Scholar, Broker shield, Scribe source-memory | See the Enemies module |
+| Boss ladder + bestiary | Port designs | AO boss packets (Sentry Prime, Compounder, Arcane Examiner, Geometry Warden, Fracture Serpent) + enemy families | See the Enemies/Bosses modules |
 | Glyph registry | Port data | arcane-overflow | Becomes ward rune visuals |
 | SFX (tonal) | Reuse | arcane-overflow `/audio` | |
 | CSS token/UI system | Port | arcane-overflow | |
@@ -198,8 +198,8 @@ Verify every ported module against the actual code; do not trust prior reports o
 |---|---|---|---|---|---|
 | Tiff | Meshy | 9 clips | aura, cast | voice grunts (ElevenLabs, 6) | portrait |
 | Tiff voice | — | — | — | 4 Fracture lines + 3 barks (after art approval) | subtitles |
-| 6 enemy families | proc | shader-driven | spawn, death | 2 each | codex |
-| 5 Wardens + Archivist | proc | shader/phase | telegraph, phase, death | 4 each | bar, codex |
+| 8 enemy families | proc | shader-driven | spawn, death | 2 each | codex |
+| 5 bosses | proc | shader/phase | telegraph, phase, death | 4 each | bar, codex |
 | 6 spells | — | — | 1 recipe each | 3 each | icon |
 | 5 ward types | proc | pulse | flare | chime | icon |
 | 5 containers | proc | Fracture | shatter | theme | — |
@@ -224,7 +224,7 @@ All tuning lives in `src/data/*.ts`; numbers are provisional unless marked LOCKE
 
 ## 16. Definition of Done
 
-- **Gameplay:** 5 acts, 6 spells, 5 wards, 6 families, 5 Wardens + the Archivist, boons, Research; a full run is winnable and losable.
+- **Gameplay:** 5 acts, 6 spells, 5 wards, 8 families, 5 bosses, boons, Research; a full run is winnable and losable.
 - **Content:** everything in the Content Matrix is present (procedural final or Meshy).
 - **Presentation:** Tiff model in the game, all VFX recipes, adaptive music, Fracture sequence ×4 + the final reveal.
 - **UX:** every flow and edge case, remapping, settings, Codex.
@@ -248,7 +248,6 @@ Preserve pillars → fantasy → readability → responsiveness. Choose the simp
 | Question | Importance | Lean | Blocks? |
 |---|---|---|---|
 | Tiff's lines (run start, Fracture ×4, boss intros, Overflow, win/loss) | Low | **Michael writes all of Tiff's lines**; slots are defined, no placeholder text is shipped | No |
-| Boss names | Med | The current names are working names, to be replaced by Michael's picks | No |
 | Steam Deck verification on hardware | Med | Build to Deck spec now (1280×800, gamepad, 40 fps floor); verify on a borrowed/streamed Deck before release | No |
 
 ---
@@ -289,18 +288,32 @@ Preserve pillars → fantasy → readability → responsiveness. Choose the simp
 
 Rule: a spell passes through a given ward at most once per cast (no infinite loops); a ward only has an effect on its output side.
 
-## Enemies (procedural, each teaches one lesson)
+## Enemies (procedural, ported from the Arcane Overflow bestiary; each teaches one lesson)
 
-| Family | Silhouette | HP (act 1) | Speed u/s | Behavior | Lesson |
+| Family | AO source | 3D form | HP (act 1) | Speed u/s | Behavior | Lesson |
+|---|---|---|---|---|---|---|
+| XP Nibbler | XP Nibbler | Small glyph mote, flock bodies | 10 | 1.2 | Flocks straight in; snatches Insight motes in flight | Basic routing |
+| Gold Gobbler | Gold Gobbler | Gilded orb | 30 | 0.9 | Eats Insight motes and grows; drops stored value ×1.2 on death | Prioritize targets |
+| Rift Rat | Rift Rat | Splintered shard | 20 | 1.8 | Blinks 3 u closer every 90 f | Lead your routes |
+| Watcher | Watcher | Eye-ring | 40 | 0.5 orbit | Orbits at 6 u, pulses a beam at a ward (disables it 3 s) | Protect your network |
+| Sentry | Sentry family | Faceted turret-node | 50 | 0.6 | Parks at 5 u and fires slow projectiles at the bubble | Kill the fixed points |
+| Accrual | Accruals | Gold crawler orb | 25 | 1.0 | Seeks dropped Insight, grows, drops 100% stored value + bonus | Greed management |
+| Null | Null family | Dark sphere | 20 | 1.5 | Absorbs the first beam unless amplified | Amplifier use |
+| Fracture | Fracture family | Cracked polyhedron | 35 | 0.8 | From the poles only (acts 3+); splits into 3 shards on death | Read up/down |
+
+The AO concept sheets are the silhouette and color reference for each family. Keep each family's AO color identity (e.g. Accruals = gold/orange).
+
+## Bosses (the Arcane Overflow boss ladder, translated to 3D)
+
+| Act | Boss | AO test → Bastion test | Mechanic | TTK | Telegraph |
 |---|---|---|---|---|---|
-| Glyph Mite | Small tetrahedron | 10 | 1.2 | Straight to the bubble | Basic routing |
-| Orbiter | Ring | 25 | 1.0 radial / 40°/s orbit | Spirals in | Lead your routes |
-| Shellback | Cube with a shield face | 40 | 0.8 | Shield blocks the front 90° | Fold/route behind |
-| Splitter | Octahedron | 30 | 1.0 | Splits into 3 mites on death | Fork coverage |
-| Descender | Inverted spire | 60 | 0.6 | Arrives from the poles only (acts 3+) | Read up/down |
-| Null Wisp | Dark sphere | 20 | 1.5 | Absorbs the first beam that hits it, unless amplified | Amplifier use |
+| 1 | **Sentry Prime** | Aims → routing discipline | Orbits the bubble; 4 sentry nodes shield it and must be broken by routed hops before its core is exposed; aimed volleys | 45 s | Volley lines draw 60 f ahead |
+| 2 | **The Compounder** | Competes → greed/field value | Full-sphere economy fight: it and its Accruals eat Insight motes for Compound Stacks (max 5); a Compound Burst ring has safe gaps you open with wards; drops stored value on defeat | 60 s | Burst ring gaps shown 90 f ahead |
+| 3 | **Arcane Examiner** | Tests → build awareness | Sets exam rounds that disable one spell or ward type for 15 s ("answer without Fork"); grades the round and grants Insight on pass | 75 s | Next exam card shown 120 f ahead |
+| 4 | **Geometry Warden** | Draws → spatial reading | Inscribes shapes (lines, polygons, sigils) on the sphere that block or reflect beams; wards must route around its geometry | 80 s | Shapes draw over 90 f |
+| 5 | **Fracture Serpent** | Breaks → instability | Coils through the nested spheres, cracking the container (feeds the final Fracture reveal); 3 phases; late-run pressure from every axis | 120 s | Coil path ghosts 90 f |
 
-HP scale per act: ×1, ×2.2, ×4.5, ×9, ×18 (the formatter handles display).
+Port each boss's existing AO implementation packet (Sentry Prime, Compounder, Examiner, Boss 5 notes) as the design source; adapt the attacks to 3D, keep the names and tests.
 
 ### Density (formations, not fewer enemies)
 
@@ -316,19 +329,9 @@ Threats arrive as **formations**: flocks of Glyph Mites, orbiting rings, pole co
 
 Overflow in Act 5 should look like a storm tearing through a murmuration. Bodies are GPU-instanced; dead bodies burst into Insight motes.
 
-## Bosses (Wardens; ported concepts)
-
-| Act | Warden | Source | Mechanic | TTK | Telegraph |
-|---|---|---|---|---|---|
-| 1 | Seal Warden *(working name)* | Warden seals | 4 seals around it; break the seals via routed hops before the core is damageable | 45 s | Seals glow 90 f before they re-arm |
-| 2 | The Examiner *(working name)* | Line Exam | Forces threats into 3 lane-bands; rotates the bands every 15 s | 60 s | Band ghost lines 120 f ahead |
-| 3 | Null Scholar *(working name)* | Null Scholar | Erases one ward every 10 s (choose it via glow) | 75 s | Target ward flickers 120 f |
-| 4 | The Broker *(working name)* | Broker shield | Shield faces Tiff; only Fold/rear hits land | 80 s | Shield rotation previewed |
-| 5 | **The Archivist** *(working name)* | Scribe source-memory | Copies the player's ward network as a mirror attack (your own routes fired back) | 120 s, 3 phases | Mirror lines ghost 90 f |
-
 ## Camera
 
-Default orbit at the act distance, aimed at Tiff. Priority: Fracture cinematic > Warden intro (2 s) > player input > danger assist (if idle > 2 s and a threat within 4 u is off-screen, ease 40% toward it over 30 f). Stasis: free orbit while time is slowed.
+Default orbit at the act distance, aimed at Tiff. Priority: Fracture cinematic > boss intro (2 s) > player input > danger assist (if idle > 2 s and a threat within 4 u is off-screen, ease 40% toward it over 30 f). Stasis: free orbit while time is slowed.
 
 ## Levels (Acts)
 
@@ -338,7 +341,7 @@ Default orbit at the act distance, aimed at Tiff. Priority: Fracture cinematic >
 | 2 Bands | Orrery rings | 3 elevation bands (−30°, 0°, +30°) | 2.5 u | Fold |
 | 3 Sphere | Geodesic glass | Full sphere, poles open | 3 u | Descender |
 | 4 Lattice | Crystal grid | Spawns at grid nodes (readable clusters) | 3.25 u | Amplifier, Delay |
-| 5 Archive | Infinite shelves | Full sphere + mirror attacks | 3.5 u | Archivist |
+| 5 Archive | Infinite shelves | Full sphere, all axes | 3.5 u | Fracture Serpent |
 
 ## Progression & Economy
 
@@ -348,7 +351,7 @@ Default orbit at the act distance, aimed at Tiff. Priority: Fracture cinematic >
 
 ## Onboarding
 
-Act 1 teaches routing (First 60) → the first boon draft teaches load (a card shows its load cost) → the Seal Warden teaches deliberate routing → Act 2 introduces elevation → Act 3 introduces the poles, with the camera assist highlighted once.
+Act 1 teaches routing (First 60) → the first boon draft teaches load (a card shows its load cost) → the Sentry Prime teaches deliberate routing → Act 2 introduces elevation → Act 3 introduces the poles, with the camera assist highlighted once.
 
 ## Accessibility
 
