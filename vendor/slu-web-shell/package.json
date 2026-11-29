@@ -1,0 +1,54 @@
+{
+  "name": "@slu/web-shell",
+  "version": "1.3.0",
+  "description": "Renderer-neutral web game shell with composable genre frames and reusable production systems.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./frames": "./dist/frames/index.js",
+    "./adapters": "./dist/adapters/index.js",
+    "./modules": "./dist/modules/index.js",
+    "./assemblies": "./dist/assemblies/index.js",
+    "./ui-shell": "./dist/ui-shell/index.js",
+    "./bootstrap": "./dist/bootstrap/index.js",
+    "./motion": "./dist/motion/index.js",
+    "./impact": "./dist/impact/index.js",
+    "./tuning": "./dist/tuning/index.js",
+    "./tuning/panel": "./dist/tuning/TuningPanel.js",
+    "./look": "./dist/look/index.js",
+    "./look/three": "./dist/look/three/index.js",
+    "./look/vite": "./dist/look/vite/index.js",
+    "./feel": "./dist/feel/index.js",
+    "./feel/three": "./dist/feel/three/index.js"
+  },
+  "keywords": [
+    "game",
+    "webgame",
+    "threejs",
+    "babylonjs",
+    "canvas2d",
+    "slu"
+  ],
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "pixi.js": ">=7.0.0",
+    "three": ">=0.160.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "pixi.js": {
+      "optional": true
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikeylambo/Web-Game-Shell-v1.02.git"
+  }
+}
