@@ -15,7 +15,7 @@ import { len } from "./vec";
 import { moveWard, placeWard, recallWard, rotateWard, updateWards } from "./wards";
 import { FEEL } from "../data/feel";
 
-export interface WorldOptions { seed: number; loadout?: Loadout; meta?: Partial<MetaBonuses>; tutorial?: boolean; god?: boolean }
+export interface WorldOptions { seed: number; loadout?: Loadout; meta?: Partial<MetaBonuses>; tutorial?: boolean; god?: boolean; gentle?: boolean }
 
 export const DEFAULT_META: MetaBonuses = { capBonus: 0, unlockedSpells: [], unlockedWards: [], wardSlots: 3 };
 
@@ -33,7 +33,7 @@ export function createWorld(o: WorldOptions): World {
     spawnTimer: 150, wave: 1, bossSpawned: false, fractureFrame: 0, nextId: 1, castId: 0, lastWardCast: -1,
     stats: { kills: 0, killScore: 0, hops: 0, maxChain: 0, routedKills: 0, damageTaken: 0, wardsPlaced: 0, stasisFrames: 0, insightEarned: 0,
       bossesDefeated: 0, actsCleared: 0, overflows: 0, firstRedirectFrame: -1, lorePages: 0 },
-    events: [], cracks: [], god: !!o.god, meta, tutorial: null, actScore: [0, 0, 0, 0, 0], gravityBloomTimer: 0
+    events: [], cracks: [], god: !!o.god, gentle: !!o.gentle, meta, tutorial: null, actScore: [0, 0, 0, 0, 0], gravityBloomTimer: 0
   };
   for (const s of w.spells) w.spellCooldowns[s] = Math.round(SPELLS[s].cooldown * 0.5);
   if (o.tutorial) {
@@ -89,7 +89,7 @@ function updateIntegrity(w: World): void {
   const R = w.bubbleRadius;
   let safe = true;
   for (const t of w.threats) if (t.alive && len(t.pos) - R < RESOURCES.integrity.safeDistance) { safe = false; break; }
-  if (safe) w.integrity = Math.min(RESOURCES.integrity.max, w.integrity + (RESOURCES.integrity.regenPerSec * (1 + (w.boons.bulwarkGlass ?? 0))) / 60);
+  if (safe) w.integrity = Math.min(RESOURCES.integrity.max, w.integrity + (RESOURCES.integrity.regenPerSec * (1 + (w.boons.bulwarkGlass ?? 0)) * (w.gentle ? 2 : 1)) / 60);
 }
 
 function pruneSegments(w: World): void {

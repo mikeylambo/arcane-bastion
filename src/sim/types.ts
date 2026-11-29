@@ -224,6 +224,8 @@ export interface World {
   /** Integrity hit directions for crack decals. */
   cracks: V3[];
   god: boolean;
+  /** Accessibility "Gentle" mode: Integrity regen ×2. */
+  gentle: boolean;
   meta: MetaBonuses;
   tutorial: TutorialState | null;
   /** Total kill-score per act for reconciliation. */

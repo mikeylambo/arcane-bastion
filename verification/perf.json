@@ -1,0 +1,31 @@
+{
+  "note": "SwiftShader (CPU) rendering; pessimistic. p50/p95 = CPU frame time of tick() incl. GL submission.",
+  "targets": {
+    "desktopMs": 16.6,
+    "deckMs": 25
+  },
+  "desktop-1080p": {
+    "n": 13,
+    "p50": 6.5,
+    "p95": 12.599999999627471,
+    "bodies": 375,
+    "formations": 0,
+    "simStepMs": 0.103,
+    "start": {
+      "bodies": 400,
+      "ms": 0.10000000009313226
+    }
+  },
+  "deck-1280x800": {
+    "n": 21,
+    "p50": 5.899999999906868,
+    "p95": 10.300000000279397,
+    "bodies": 372,
+    "formations": 0,
+    "simStepMs": 0.002,
+    "start": {
+      "bodies": 400,
+      "ms": 0.10000000009313226
+    }
+  }
+}
