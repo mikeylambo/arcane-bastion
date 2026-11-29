@@ -1,6 +1,6 @@
 node_modules
 /dist
 .vercel
-release
+/release
 *.log
 verification/tmp
